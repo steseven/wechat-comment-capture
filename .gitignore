@@ -1,0 +1,27 @@
+# Local secrets
+notify_config.json
+pipeline_config.json
+
+# Generated outputs
+output/
+dist/
+
+# Runtime state
+runtime/*.json
+runtime/*.jsonl
+runtime/*.log
+runtime/*.out
+runtime/*.err
+runtime/*.pid
+runtime/*.upstream
+runtime/*since*.txt
+runtime/mitmdump_stdout.log
+runtime/mitmdump_stderr.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
