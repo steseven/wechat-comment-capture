@@ -10,6 +10,38 @@
 
 适合用于 Claude / OpenClaw 工作流中的文章评论采集、整理和后续分析。
 
+## Quick links
+
+- Release：`v0.1.0`
+- Skill guide：[`SKILL.md`](./SKILL.md)
+- 架构说明：[`references/system_architecture.md`](./references/system_architecture.md)
+- 输出物说明：[`references/output_artifacts.md`](./references/output_artifacts.md)
+- Windows 说明：[`scripts/README_WINDOWS.md`](./scripts/README_WINDOWS.md)
+
+## Install this skill
+
+### 方式 1：直接下载 Release 包
+
+从 GitHub Releases 下载：
+
+- `wechat-comment-capture-public.zip`
+
+解压后，把整个目录放到你的 skills 目录中，例如：
+
+```text
+~/.claude/skills/wechat-comment-capture/
+```
+
+或 OpenClaw / 你的工作区 skill 目录。
+
+### 方式 2：直接克隆仓库
+
+```bash
+git clone https://github.com/steseven/wechat-comment-capture.git
+```
+
+然后把仓库目录放到你的 skills 搜索路径中。
+
 ## What this repository contains
 
 - `SKILL.md`：给 Claude / OpenClaw 使用的 skill 指南
@@ -46,6 +78,12 @@
 - 目标机器已信任 mitmproxy CA 证书
 - 微信桌面版 / 容器中的文章流量会走系统 HTTP/HTTPS 代理
 - 若需要真实 `.xlsx` 导出，安装 `openpyxl`
+
+可以通过安装依赖快速准备环境：
+
+```bash
+pip install -r requirements.txt
+```
 
 ### Windows
 
@@ -127,14 +165,15 @@ powershell -ExecutionPolicy Bypass -File skills/wechat-comment-capture/scripts/s
 
 补充说明见：
 
-- `scripts/README_WINDOWS.md`
-- `references/system_architecture.md`
+- [`scripts/README_WINDOWS.md`](./scripts/README_WINDOWS.md)
+- [`references/system_architecture.md`](./references/system_architecture.md)
 
 ## Security / privacy notes
 
 本仓库不包含真实通知目标、真实抓取结果或运行期状态文件。发布前应继续避免提交：
 
 - `notify_config.json`
+- `pipeline_config.json`
 - `output/` 下的抓取产物
 - `runtime/` 下的状态文件、日志、pid 文件
 
